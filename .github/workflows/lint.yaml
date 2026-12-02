@@ -22,6 +22,9 @@ on:
 jobs:
   lint-notebooks:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
     steps:
     - uses: actions/checkout@v3
     - uses: actions/setup-python@v4
@@ -32,11 +35,16 @@ jobs:
         python -m pip install flake8 nbQA
     - name: flake8
       run: |
-        nbqa flake8 --ignore=E402,E226 **/*.ipynb
+        # Git finds tracked notebooks at every depth; NUL separators preserve spaces.
+        git ls-files -z -- '*.ipynb' | xargs -0 nbqa flake8 --ignore=E402,E226
     - name: has colab-badge
       run: |
-        grep colab-badge **/*.ipynb
+        git ls-files -z -- '*.ipynb' | xargs -0 grep -H colab-badge
     - name: colab-badge is sscs-ose
       shell: bash
       run: |
-        grep colab-badge **/*.ipynb | (! grep -v 'sscs-ose')
+        colab_badges=$(git ls-files -z -- '*.ipynb' | xargs -0 grep -h colab-badge)
+        if grep -v 'sscs-ose' <<< "$colab_badges"; then
+          echo '::error::Colab badges must point to sscs-ose.'
+          exit 1
+        fi
