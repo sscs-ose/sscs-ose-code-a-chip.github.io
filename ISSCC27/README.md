@@ -112,7 +112,7 @@ Reviewer feedback is being shared through the submission pull requests. We encou
 
 ## Contact
 - Akira Tsuchiya (a_tsuchiya@ieee.org)
-- Muhammed Luqman Jukaku (Contact@mljukaku.com)
+- Muhammed Luqman Jukaku (mljukaku@gmail.com)
 - Mehdi Saligane (mehdi_saligane@brown.edu)
 - Boris Murmann (bmurmann@hawaii.edu)
 
