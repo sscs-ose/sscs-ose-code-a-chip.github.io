@@ -22,6 +22,9 @@ on:
 jobs:
   run-notebooks:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
     steps:
     - uses: actions/checkout@v3
     - run: |
@@ -33,4 +36,5 @@ jobs:
     - run: |
         python -m pip install pytest nbmake pandas graphviz matplotlib
     - run: |
-        pytest --nbmake **/*.ipynb
+        # Git finds tracked notebooks at every depth; NUL separators preserve spaces.
+        git ls-files -z -- '*.ipynb' | xargs -0 pytest --nbmake
