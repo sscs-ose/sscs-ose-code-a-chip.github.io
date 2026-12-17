@@ -120,4 +120,6 @@ sudo apt install klayout
 This project is licensed under BSD 3 Clause. 
 
 ##  Acknowledgement
-This project is supported by RIE2025 Manufacturing, Trade and Connectivity (MTC) Programmatic Fund, High Linearity Silicon Germanium Photonic Modulator for 6G Analog Radio over Fiber Project, under Grant M24M8b0004
+This project is supported by 
+1. Agency for Science, Technology and Research (A*STAR), Singapore under the Semiconductor RIE Flagship Programme (Integrated Circuit Design & Systems), grant No. H26-MSE1535.
+2. RIE2025 Manufacturing, Trade and Connectivity (MTC) Programmatic Fund, High Linearity Silicon Germanium Photonic Modulator for 6G Analog Radio over Fiber Project, under Grant M24M8b0004.
